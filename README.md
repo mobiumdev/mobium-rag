@@ -209,6 +209,19 @@ and ROADMAP), outranked by sections that name a device — under every
 reranker tried, a larger one and rank fusion included
 (`data/retrieval-report.md`, "Rerankers").
 
+**Experiments to raise retrieval, 2026-11-27**
+([data/retrieval-experiments.md](data/retrieval-experiments.md)). Each change
+was chosen on half of golden set v2 and confirmed on the other half, with the
+82 above run last. None held: no interval on held-out questions excluded zero,
+so the gate's retriever and its floors are unchanged. The best stack — the bge
+reranker on a hybrid BM25 + dense pool of 50, with heading paths, five distinct
+sections — reached recall@5 0.870 and MRR 0.779 on the 82, ahead of 0.815 and
+0.767 but within the interval, at about 2.6 s a question on a Mac against
+70 ms. Hybrid retrieval raises the share of questions with their gold among
+the candidates to 0.96–0.97; the reranker is where most of the loss is. Three
+of the "runs on X" misses are answered by a ROADMAP section their labels leave
+out, which is for the v2 review to decide.
+
 ## Running it
 
 Requirements: [uv](https://docs.astral.sh/uv/), a checkout of Mobium's
@@ -221,6 +234,7 @@ make test          # unit tests: metrics, corpus, answers, judge plumbing
 make corpus        # cut the pinned docs into data/corpus.jsonl
 make retrieval     # corpus, then the retrieval report (data/retrieval-report.md)
 make ci            # tests, corpus, and the retrieval gate: what CI runs
+make experiments   # retrieval changes on golden set v2 (data/retrieval-experiments.md)
 make generation    # answer the golden set with Ollama (data/answers.jsonl)
 make judge         # score stored answers with each judge, behind its controls
 
@@ -255,6 +269,7 @@ deliberate corpus change and is reviewed like code.
 | `src/mobium_rag/answer.py` | the prompt, the Ollama call, citations and refusals |
 | `src/mobium_rag/metrics.py` | recall@k, MRR, nDCG against gold sections |
 | `src/mobium_rag/evaluate.py` | phases 3–4: retrieval with controls, intervals and the gate |
+| `src/mobium_rag/experiments.py` | retrieval changes chosen on half of v2, confirmed on the other half and the gate |
 | `src/mobium_rag/generate.py` | phase 5: answers, refusals and citations |
 | `src/mobium_rag/metajudge.py` | phase 6: judges, controls, repeat, judge vs judge and vs person |
 | `src/mobium_rag/claudecli.py` | a Claude model as a judge through `claude -p` |

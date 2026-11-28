@@ -14,6 +14,10 @@ corpus:
 retrieval: corpus
 	uv run python -m mobium_rag.evaluate
 
+.PHONY: experiments
+experiments:
+	uv run python -m mobium_rag.experiments > /dev/null && echo "data/retrieval-experiments.md"
+
 .PHONY: generation
 generation: corpus
 	uv run python -m mobium_rag.generate

@@ -7,7 +7,7 @@ with no gold or facts, and no question repeated.
 Prints each problem and exits 1 if there is any. Run from the repository
 root:
 
-    uv run python review/check_golden_v2.py [questions.jsonl] [--commit f232d54]
+    uv run python review/check_golden_v2.py [questions.jsonl] [--commit 767cd14]
 """
 
 import json
@@ -21,7 +21,7 @@ from mobium_rag import corpus
 from mobium_rag.checks import normalize, present, rarity
 
 ROOT = corpus.ROOT
-PIN = "f232d54"
+PIN = "767cd14"
 KINDS = {"fact": 70, "multi": 20, "unanswerable": 10}
 CATEGORIES = {"how-to": 35, "behavior": 25, "troubleshooting": 15, "support": 8, "rationale": 7}
 PERSONAS = {"new-user", "test-author", "ci-engineer", "agent-builder", "driver-author", "contributor"}

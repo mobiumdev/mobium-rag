@@ -2,7 +2,7 @@
 the 82's, built from the same page with its questions taken out.
 
 For each drafted question: its gold sections with an excerpt, what the
-two-stage retriever returns for it from the corpus at f232d54 with the gold
+two-stage retriever returns for it from the corpus at 767cd14 with the gold
 marked, its key facts with their anchors, and Claude's check of it. The
 corpus.pin and the 82's index are not touched: the retrieval here is its
 own index, keyed by the commit.
@@ -11,7 +11,7 @@ A fact shows as one line, its anchors after it in ⟦ ⟧: alternatives
 separated by " / ", anchors by " ; ". The reviewer edits the line; the
 apply step reads it back the same way (`fact_line`, `parse_fact_line`).
 
-    uv run python review/build_review_v2.py [questions.jsonl] [--commit f232d54]
+    uv run python review/build_review_v2.py [questions.jsonl] [--commit 767cd14]
 """
 
 import json
@@ -72,7 +72,7 @@ def entry(q: dict, index: Index, by_section: dict) -> dict:
 
 
 def main(argv: list[str]) -> None:
-    commit = "f232d54"
+    commit = "767cd14"
     if "--commit" in argv:
         k = argv.index("--commit")
         commit, argv = argv[k + 1], argv[:k] + argv[k + 2:]
@@ -92,7 +92,7 @@ def main(argv: list[str]) -> None:
     page = page.replace("<h1>Golden Set Review</h1>", "<h1>Golden Set v2 Review</h1>")
     page = page.replace("<title>Golden Set Review</title>", "<title>Golden Set v2 Review</title>", 1)
     page = re.sub(r"\d+ questions · corpus", f"{len(qs)} questions · corpus", page, count=1)
-    page = page.replace("key facts drafted 2026-10-12", "drafted 2026-10-24 to review/GOLDEN-V2.md; "
+    page = page.replace("key facts drafted 2026-10-12", "drafted 2026-10-24 to review/GOLDEN-V2.md, re-pinned 2026-11-26; "
                         "anchors follow each fact in ⟦ ⟧, alternatives split by / and anchors by ;")
     # Category, persona and whether it is new show beside the kind.
     page = page.replace('q.missed ? el("span",{class:"tag miss",text:"Missed by retrieval"}) : null,',
