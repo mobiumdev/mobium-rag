@@ -5,8 +5,10 @@ questions, grew by additions to 82, and leans on what it was drafted from:
 three quarters of its gold is CHALLENGES entries, one question is
 unanswerable, and nothing in it covers what Mobium gained after
 `7b590a4`. Version 2 is written from nothing, against Mobium's public
-`main` at **`f232d54`**, to this specification. The 82 stay in
-`data/golden.jsonl` and keep the gate until v2 is reviewed and adopted.
+`main` at `f232d54`, to this specification, and carried to **`767cd14`**
+on 2026-11-26, before any of it was reviewed (`review/repin_v2.py` says
+what changed and why). The 82 stay in `data/golden.jsonl` and keep the
+gate until v2 is reviewed and adopted.
 
 A golden set is a test suite. Each question is a test case: it has one
 right answer, the answer is in the corpus, and a reader can say whether an
@@ -102,7 +104,8 @@ One JSON object per line, in `data/golden-v2-proposed.jsonl`:
 ```
 
 `check` is the drafter's reading, shown on the review page as Claude's —
-the person decides; `review/apply.py` applies what they decided.
+the person decides; `review/apply_v2.py` applies what they decided, into
+`data/golden-v2.jsonl`.
 
 ## Checked by code before review
 

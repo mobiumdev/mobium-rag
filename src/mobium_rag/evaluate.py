@@ -208,6 +208,8 @@ def finish(L: list[str], per: dict, qs: list[dict], systems: dict, best_sim: dic
         if per["two-stage"][q["id"]]["recall@5"] == 0:
             L.append(f"- {q['id']} ({q['kind']}): {q['question']} — gold {', '.join(q['gold'])}; got "
                      f"{', '.join(systems['two-stage'][q['id']][:3])}")
+    L.append("\nWhat else was tried — a wider pool, hybrid BM25, heading paths, structural chunks, the bge reranker — "
+             "chosen on golden set v2 and confirmed on held-out questions: data/retrieval-experiments.md.")
     REPORT.write_text("\n".join(L) + "\n")
     return REPORT.read_text()
 
@@ -225,6 +227,9 @@ def finish(L: list[str], per: dict, qs: list[dict], systems: dict, best_sim: dic
 # One question is 0.018 of recall@5, and one run in ten at this pin came back
 # 0.818 (q003 missed; not reproduced in nine more, two from a fresh index), so
 # the floors sit one question under the run rather than just under it.
+# 2026-11-27: not raised. Of the experiments in data/retrieval-experiments.md,
+# chosen on half of golden set v2, none excluded zero on the other half or on
+# these questions; a floor moves for a gain that holds on held-out questions.
 FLOORS = {"recall@5": 0.80, "mrr": 0.75}
 
 

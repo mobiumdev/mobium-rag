@@ -240,10 +240,14 @@ The choice and its reasons go in PLAN.md, phase 6.
 
 ## Golden set v2 (from 2026-10-24)
 
-100 questions drafted from nothing against Mobium `f232d54`, to
+100 questions drafted from nothing against Mobium `f232d54` and carried
+to `767cd14` on 2026-11-26, to
 `review/GOLDEN-V2.md`: `data/golden-v2-proposed.jsonl`, checked by
 `review/check_golden_v2.py`, on their own page built by
 `review/build_review_v2.py` (`review/golden-review-v2.html`). Key facts
 show their anchors after them in ⟦ ⟧: alternatives split by " / ",
-anchors by " ; ". The 82 in `data/golden.jsonl` keep the gate until v2 is
-decided and applied.
+anchors by " ; ". The maintainer exports the page's `reviews` collection
+to `review/decisions-v2/` and runs `review/apply_v2.py`, which writes
+`data/golden-v2.jsonl` and refuses a reviewed question that breaks the
+specification's rules. The 82 in `data/golden.jsonl` keep the gate until
+v2 is adopted.
