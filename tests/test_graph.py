@@ -16,3 +16,9 @@ def test_links_resolve_relative_and_name_an_entry_by_number():
           Passage("CHALLENGES#82", "docs/CHALLENGES.md", "82. A switch", "text"),
           Passage("docs/SETUP.md#top", "docs/SETUP.md", "", "setup")]
     assert build(ps)["docs/guides/a.md#x"] == {"CHALLENGES#82", "docs/SETUP.md#top"}
+
+
+def test_a_link_into_the_split_log_finds_the_entry():
+    ps = [Passage("docs/a.md#x", "docs/a.md", "X", "see [it](challenges/001-100.md#82-a-switch)"),
+          Passage("CHALLENGES#82", "docs/challenges/001-100.md", "82. A switch", "text")]
+    assert build(ps)["docs/a.md#x"] == {"CHALLENGES#82"}

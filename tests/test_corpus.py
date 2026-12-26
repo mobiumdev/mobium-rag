@@ -39,3 +39,8 @@ def test_a_long_section_is_cut_into_parts_of_its_section():
 def test_repeated_headings_get_distinct_ids():
     ps = split("docs/X.md", "## Notes\n\na\n\n## Notes\n\nb\n")
     assert [p.id for p in ps] == ["docs/X.md#notes", "docs/X.md#notes-2"]
+
+
+def test_an_entry_keeps_its_id_in_the_split_log():
+    ids = [p.id for p in split("docs/challenges/101-200.md", "# Defects 101 to 200\n\nPart of it.\n\n### 105. A tap\n\nText.\n")]
+    assert ids == ["docs/challenges/101-200.md#defects-101-to-200", "CHALLENGES#105"]

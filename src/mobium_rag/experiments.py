@@ -139,7 +139,7 @@ def chunk(commit: str, structural: bool = False) -> list[Chunk]:
     out: list[Chunk] = []
     for f in sorted(files):
         md = corpus._git("show", f"{commit}:{f}")
-        is_ch = f == "docs/CHALLENGES.md"
+        is_ch = corpus.is_log(f)
         secs: list[tuple[int, str, list[str]]] = [(0, "", [])]
         in_code = False
         for line in md.splitlines():
@@ -150,7 +150,7 @@ def chunk(commit: str, structural: bool = False) -> list[Chunk]:
                 secs.append((len(m.group(1)), line.lstrip("#").strip(), []))
             else:
                 secs[-1][2].append(line)
-        stem = "CHALLENGES" if is_ch else f
+        stem = "CHALLENGES" if f == "docs/CHALLENGES.md" else f
         seen: dict[str, int] = {}
         stack: list[tuple[int, str]] = []
         for level, heading, lines in secs:
@@ -169,7 +169,7 @@ def chunk(commit: str, structural: bool = False) -> list[Chunk]:
                 key = f"{key}-{seen[key]}"
             pieces = _structural_parts(body) if structural else corpus._parts(body)
             for i, piece in enumerate(pieces):
-                out.append(Chunk(f"{stem}#{key}" + (f"~{i + 1}" if len(pieces) > 1 else ""), f, trail, heading, piece))
+                out.append(Chunk(f"{'CHALLENGES' if m else stem}#{key}" + (f"~{i + 1}" if len(pieces) > 1 else ""), f, trail, heading, piece))
     return out
 
 
