@@ -44,7 +44,7 @@ _SINGLE = re.compile(r"(?<![\w])'((?:[^'\n]|'(?=\w))+?)'(?![\w])")  # 'Don't All
 _NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?:\s?(?:ms|s|seconds?|minutes?|%))?(?![\w.]*\w)")
 _CODE = re.compile(
     r"--[a-z][\w-]*"                                             # --for
-    r"|\b[A-Za-z]\w*(?:[._:]\w+)+\b"                             # UIA2.elementFor, value_scale, secret:NAME
+    r"|\b[A-Za-z](?=\w*[._:]\w)\w*(?:[.:]\w+)*\b"               # UIA2.elementFor, value_scale, secret:NAME
     r"|\b[a-z]+[A-Z]\w*\b"                                       # mSealed
     r"|\b[A-Z][a-z]+[A-Z]\w*\b")                                 # TalkBack, UiAutomator2
 
