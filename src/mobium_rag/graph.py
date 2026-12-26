@@ -16,7 +16,7 @@ import random
 import re
 from collections import defaultdict
 
-from .corpus import Passage, section_of, slug
+from .corpus import Passage, is_log, section_of, slug
 
 # "CHALLENGES 315–317", "CHALLENGES#105", "defects 55, 61, 63 and 64".
 CITE = re.compile(r"\b(?:CHALLENGES[ #]|defects? )((?:\d+(?:\s*[–-]\s*\d+)?(?:,\s*|\s+and\s+)?)+)")
@@ -42,16 +42,16 @@ def build(passages: list[Passage]) -> dict[str, set[str]]:
     first: dict[str, str] = {}
     for p in passages:
         first.setdefault(p.path, section_of(p.id))
-    stem = {"docs/CHALLENGES.md": "CHALLENGES"}
     edges: dict[str, set[str]] = defaultdict(set)
     for p in passages:
         src = section_of(p.id)
         targets = _cited(p.text)
         for path, anchor in LINK.findall(p.text):
             path = posixpath.normpath(posixpath.join(posixpath.dirname(p.path), path))
-            if anchor and path in stem:
+            entry = re.match(r"\d+", anchor) if is_log(path) else None
+            if entry or (anchor and path == "docs/CHALLENGES.md"):
                 # An entry's id is its number: #82-a-settings-switch… is CHALLENGES#82.
-                targets.add(f"{stem[path]}#{re.match(r'\d*', anchor).group() or slug(anchor)}")
+                targets.add(f"CHALLENGES#{entry.group() if entry else slug(anchor)}")
             elif anchor:
                 targets.add(f"{path}#{slug(anchor)}")
             elif path in first:

@@ -75,6 +75,11 @@ def _parts(text: str) -> list[str]:
     return out
 
 
+def is_log(path: str) -> bool:
+    """The defect log: one file, or since 2026-12-26 also its entries, a hundred to a file."""
+    return path == "docs/CHALLENGES.md" or path.startswith("docs/challenges/")
+
+
 def section_of(passage_id: str) -> str:
     """The section a passage belongs to — what a gold label names: a part
     (`~2`) counts as its section."""
@@ -84,7 +89,7 @@ def section_of(passage_id: str) -> str:
 def split(path: str, markdown: str) -> list[Passage]:
     """A file's passages: one per heading's section, CHALLENGES entries
     whole, long sections in parts."""
-    is_challenges = path == "docs/CHALLENGES.md"
+    is_challenges = is_log(path)
     sections: list[tuple[str, list[str]]] = [("", [])]
     in_code = False
     for line in markdown.splitlines():
@@ -94,7 +99,8 @@ def split(path: str, markdown: str) -> list[Passage]:
             sections.append((line.lstrip("#").strip(), []))
         else:
             sections[-1][1].append(line)
-    stem = "CHALLENGES" if is_challenges else path
+    # An entry is CHALLENGES#105 in either layout; a file's own heading is not an entry.
+    stem = "CHALLENGES" if path == "docs/CHALLENGES.md" else path
     out: list[Passage] = []
     seen: dict[str, int] = {}
     for heading, lines in sections:
@@ -108,7 +114,7 @@ def split(path: str, markdown: str) -> list[Passage]:
             key = f"{key}-{seen[key]}"
         pieces = _parts(body)
         for i, piece in enumerate(pieces):
-            pid = f"{stem}#{key}" + (f"~{i + 1}" if len(pieces) > 1 else "")
+            pid = f"{'CHALLENGES' if m else stem}#{key}" + (f"~{i + 1}" if len(pieces) > 1 else "")
             text = (f"{heading}\n\n{piece}" if heading else piece)
             out.append(Passage(pid, path, heading, text))
     return out

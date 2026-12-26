@@ -23,7 +23,7 @@ REPO = "https://github.com/mobiumdev/mobium/blob"
 
 
 def family(path: str) -> str:
-    if path == "docs/CHALLENGES.md":
+    if corpus.is_log(path):
         return "defects"
     if path == "docs/ROADMAP.md":
         return "roadmap"
